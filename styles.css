@@ -1,0 +1,1825 @@
+/* ==========================================================================
+   نظام التصميم والألوان المخصص لموقع "تاج الوقار" (CSS Variables)
+   ========================================================================== */
+:root {
+    /* الوضع الداكن الافتراضي - سمة إسلامية زمردية فاخرة */
+    --bg-gradient: linear-gradient(135deg, #051b10 0%, #0a2f1d 50%, #05130a 100%);
+    --bg-primary: #05130a;
+    --bg-secondary: #0a2f1d;
+    --bg-card: rgba(10, 47, 29, 0.45);
+    --bg-card-hover: rgba(10, 47, 29, 0.65);
+    --text-color: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    
+    /* ألوان الهوية البصرية */
+    --gold: #d4af37;
+    --gold-rgb: 212, 175, 55;
+    --gold-glow: rgba(212, 175, 55, 0.3);
+    --emerald: #10b981;
+    --emerald-glow: rgba(16, 185, 129, 0.2);
+    
+    /* ألوان داعمة للبطاقات */
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --pink: #ec4899;
+    --red: #ef4444;
+    
+    /* تصميم الواجهة */
+    --border-color: rgba(212, 175, 55, 0.15);
+    --border-hover: rgba(212, 175, 55, 0.3);
+    --sidebar-width: 280px;
+    --header-height: 80px;
+    --box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    --card-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+    --glass-blur: blur(12px);
+    
+    /* الخطوط */
+    --font-sans: 'Cairo', 'Tajawal', sans-serif;
+    --font-serif: 'Amiri', serif;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* الوضع المضيء الاحترافي - سمة عاجية هادئة ومريحة للعين */
+.light-theme {
+    --bg-gradient: linear-gradient(135deg, #fbf9f5 0%, #f5efe6 50%, #eae3d2 100%);
+    --bg-primary: #eae3d2;
+    --bg-secondary: #fbf9f5;
+    --bg-card: rgba(251, 249, 245, 0.75);
+    --bg-card-hover: rgba(251, 249, 245, 0.95);
+    --text-color: #0c2e1d;
+    --text-secondary: #3f6250;
+    --text-muted: #6b8477;
+    
+    --gold: #b38f1d;
+    --gold-rgb: 179, 143, 29;
+    --gold-glow: rgba(179, 143, 29, 0.15);
+    --emerald: #059669;
+    --emerald-glow: rgba(5, 150, 105, 0.15);
+    
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --pink: #db2777;
+    
+    --border-color: rgba(12, 46, 29, 0.1);
+    --border-hover: rgba(179, 143, 29, 0.3);
+    --box-shadow: 0 8px 32px 0 rgba(12, 46, 29, 0.08);
+    --card-shadow: 0 4px 20px 0 rgba(12, 46, 29, 0.04);
+}
+
+/* ==========================================================================
+   إعادة تعيين وتنسيقات عامة (Global Reset & Base Styles)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: var(--transition);
+    direction: rtl; /* الافتراضي عربي */
+}
+
+/* التنسيق الخاص بالاتجاه من اليسار إلى اليمين (الإنجليزية) */
+body.ltr-dir {
+    direction: ltr;
+}
+
+body.ltr-dir .sidebar {
+    left: 0;
+    right: auto;
+    border-right: 1px solid var(--border-color);
+    border-left: none;
+}
+
+body.ltr-dir .main-content {
+    margin-right: 0;
+    margin-left: var(--sidebar-width);
+}
+
+body.ltr-dir .nav-item .icon {
+    margin-left: 0;
+    margin-right: 12px;
+}
+
+body.ltr-dir .user-status-dot {
+    right: 2px;
+    left: auto;
+}
+
+/* ==========================================================================
+   الخلفيات التفاعلية والتأثيرات الضوئية
+   ========================================================================== */
+.glow-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg-gradient);
+    z-index: -2;
+    transition: var(--transition);
+}
+
+.glow-bg::before {
+    content: "";
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* تخصيص شريط التمرير */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald);
+}
+
+/* ==========================================================================
+   شريط التنقل الجانبي (Sidebar)
+   ========================================================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: var(--transition);
+}
+
+.logo-area {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 0 15px var(--gold-glow);
+}
+
+.logo-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    margin-right: 12px;
+    margin-left: 12px;
+    background: linear-gradient(45deg, var(--gold) 30%, var(--text-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+    flex: 1;
+    padding: 24px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: right;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+body.ltr-dir .nav-item {
+    text-align: left;
+}
+
+.nav-item .icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 12px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.nav-item .icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(var(--gold-rgb), 0.15);
+    color: var(--gold);
+    box-shadow: inset 0 0 10px rgba(var(--gold-rgb), 0.05);
+}
+
+.nav-item:hover .icon, .nav-item.active .icon {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+/* الملف الشخصي السريع بالـ Sidebar */
+.user-quick-profile {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.user-avatar-container {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.user-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: var(--card-shadow);
+}
+
+.user-status-dot {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--emerald);
+    border: 2px solid var(--bg-secondary);
+    border-radius: 50%;
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.user-level {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.user-xp-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%);
+    border-radius: 3px;
+    transition: width 0.5s ease-in-out;
+}
+
+.xp-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   المحتوى الرئيسي والشريط العلوي (Main Layout & Topbar)
+   ========================================================================== */
+.main-content {
+    margin-right: var(--sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.topbar {
+    height: var(--header-height);
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    transition: var(--transition);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.menu-toggle svg {
+    width: 28px;
+    height: 28px;
+}
+
+.page-title-area h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.controls-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* أزرار التحكم الفاخرة (Language & Theme) */
+.ctrl-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    outline: none;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+}
+
+.ctrl-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 12px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+.lang-icon svg, .theme-icon-sun svg, .theme-icon-moon svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* تنظيم أيقونات تبديل المظهر */
+.theme-icon-sun {
+    display: none;
+}
+.light-theme .theme-icon-sun {
+    display: block;
+}
+.light-theme .theme-icon-moon {
+    display: none;
+}
+
+/* ==========================================================================
+   مكونات الواجهة الموحدة (UI Elements & Cards)
+   ========================================================================== */
+.content-body {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* الفواتح والصفحات */
+.tab-page {
+    display: none;
+    flex-direction: column;
+    gap: 32px;
+    animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+.tab-page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sub-section-title h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.sub-section-title h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+body.ltr-dir .sub-section-title h3::after {
+    right: auto;
+    left: 0;
+}
+
+/* البطاقات الزجاجية الفاخرة */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 40px 0 rgba(0,0,0,0.4);
+}
+
+.light-theme .glass-card:hover {
+    box-shadow: 0 12px 40px 0 rgba(12, 46, 29, 0.12);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* الأزرار والشارات */
+.btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    outline: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+}
+
+.btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--gold-glow);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, #b38f1d 100%);
+    color: #05130a !important;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #b38f1d 0%, var(--gold) 100%);
+    color: #05130a !important;
+    box-shadow: 0 8px 25px var(--gold-glow);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+    color: #fff !important;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #059669 0%, var(--emerald) 100%);
+    box-shadow: 0 8px 25px var(--emerald-glow);
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.btn-icon-round {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.btn-icon-round svg {
+    width: 20px;
+    height: 20px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge.gold {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.badge.emerald {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--emerald);
+    border: 1px solid var(--emerald);
+}
+
+/* حقول المدخلات وقوائم الاختيار */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.styled-select, .styled-input, .styled-textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    outline: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.light-theme .styled-select, .light-theme .styled-input, .light-theme .styled-textarea {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.styled-select:focus, .styled-input:focus, .styled-textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.styled-textarea {
+    height: 100px;
+    resize: none;
+}
+
+/* ==========================================================================
+   تفاصيل وتنسيقات الأقسام الـ 7 الرئيسية والـ 21 الفرعية
+   ========================================================================== */
+
+/* 1. لوحة التحكم (Dashboard) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-icon.gold { background: rgba(212, 175, 55, 0.15); color: var(--gold); }
+.stat-icon.emerald { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+.stat-icon.blue { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+.stat-icon.purple { background: rgba(139, 92, 246, 0.15); color: var(--purple); }
+
+.stat-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: block;
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.dash-layout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.grid-col-2 { grid-column: span 2; }
+.grid-col-1 { grid-column: span 1; }
+
+.daily-portion-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.portion-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.portion-instruction {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.amiri-font {
+    font-family: var(--font-serif);
+}
+
+.daily-verses-preview {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 20px;
+    line-height: 2;
+    text-align: center;
+    border-right: 4px solid var(--gold);
+}
+
+body.ltr-dir .daily-verses-preview {
+    border-right: none;
+    border-left: 4px solid var(--gold);
+}
+
+.light-theme .daily-verses-preview {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.news-item {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.news-date {
+    font-size: 11px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.news-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* 2. المصحف التفاعلي (Quran) */
+.quran-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.selector-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quran-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.quran-reader-pane {
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.reader-header h3 {
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.font-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-text-ctrl {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: var(--text-color);
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-text-ctrl:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.quran-text-container {
+    flex: 1;
+    font-size: 24px;
+    line-height: 2.2;
+    text-align: justify;
+    padding: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.quran-verse {
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: var(--transition);
+    display: inline;
+}
+
+.quran-verse:hover {
+    background: rgba(var(--gold-rgb), 0.15);
+}
+
+.quran-verse.highlighted {
+    background: rgba(var(--gold-rgb), 0.3);
+    color: var(--gold);
+    box-shadow: 0 0 10px rgba(var(--gold-rgb), 0.2);
+}
+
+.verse-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L15 9H22L17 14L19 21L12 17L5 21L7 14L2 9H9L12 2Z' fill='%23d4af37'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: #05130a;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 6px;
+    font-family: var(--font-sans);
+}
+
+.quran-tafseer-pane {
+    max-height: 620px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tafseer-body {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tafseer-verse-text {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.placeholder-text {
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* 3. خطط الحفظ (Smart Planner) */
+.planner-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+}
+
+.calc-results {
+    margin-top: 20px;
+    background: rgba(var(--gold-rgb), 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.calc-results h4 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.calc-results p {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.schedule-table-container {
+    overflow-x: auto;
+    max-height: 350px;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+body.ltr-dir .schedule-table {
+    text-align: left;
+}
+
+.schedule-table th, .schedule-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.schedule-table th {
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.history-chart-placeholder {
+    height: 180px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 0;
+    border-bottom: 2px solid var(--border-color);
+    margin-top: 20px;
+}
+
+.chart-bars {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.chart-bar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+}
+
+.chart-bar {
+    width: 100%;
+    background: linear-gradient(to top, var(--emerald), var(--gold));
+    border-radius: 6px 6px 0 0;
+    min-height: 10px;
+    transition: height 1s ease;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.chart-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* 4. منصة الاختبارات (Quizzes) */
+.quizzes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.quiz-container {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.quiz-question-box {
+    width: 100%;
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.quiz-timer {
+    color: var(--red);
+    font-weight: 750;
+}
+
+.question-text {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.quiz-opt-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    text-align: right;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+body.ltr-dir .quiz-opt-btn {
+    text-align: left;
+}
+
+.quiz-opt-btn:hover {
+    border-color: var(--gold);
+    background: rgba(var(--gold-rgb), 0.1);
+}
+
+.quiz-opt-btn.correct {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--emerald);
+    color: var(--emerald);
+}
+
+.quiz-opt-btn.wrong {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.writing-test-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.given-verse-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    border-right: 4px solid var(--emerald);
+}
+
+body.ltr-dir .given-verse-box {
+    border-right: none;
+    border-left: 4px solid var(--emerald);
+}
+
+.given-verse-box .label {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.given-verse-box .verse {
+    font-size: 18px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.writing-feedback {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.feedback-text {
+    font-size: 18px;
+    line-height: 2;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.correct-word { color: var(--emerald); font-weight: 700; }
+.wrong-word { color: var(--red); text-decoration: line-through; }
+
+.challenges-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.challenge-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.challenge-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.challenge-badge {
+    align-self: flex-start;
+}
+
+.challenge-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.challenge-participants {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* 5. أكاديمية التجويد (Tajweed) */
+.tajweed-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+}
+
+.atlas-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.atlas-svg-box {
+    width: 100%;
+    max-width: 250px;
+}
+
+.vocal-svg {
+    width: 100%;
+    height: auto;
+}
+
+.exit-path {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.exit-path:hover, .exit-path.active {
+    stroke-width: 18px;
+    filter: drop-shadow(0 0 8px var(--gold));
+}
+
+.atlas-details-box {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px dashed var(--border-color);
+    text-align: center;
+}
+
+.letters-pool {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.letter-bubble {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1px solid var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.rule-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.rule-card:hover {
+    border-color: var(--gold);
+    background: rgba(var(--gold-rgb), 0.08);
+    transform: translateY(-2px);
+}
+
+.rule-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.rule-card-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.lesson-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.15);
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.lesson-item-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 6. الحلقات المباشرة (Live Halaqat) */
+.halaqat-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+}
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.room-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.room-teacher {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.room-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.portal-card {
+    background: rgba(0,0,0,0.15);
+    border: 1px dashed var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.portal-card h4 {
+    font-size: 15px;
+    color: var(--gold);
+}
+
+.portal-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* 7. نظام التحفيز والجوائز (Rewards) */
+.rewards-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 24px;
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.15);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.leaderboard-item.top-rank {
+    border-color: var(--gold);
+    background: rgba(var(--gold-rgb), 0.1);
+}
+
+.rank-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rank-number {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    width: 24px;
+}
+
+.rank-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    border: 1px solid var(--border-color);
+}
+
+.rank-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rank-xp {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--emerald);
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.badge-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.badge-item.locked {
+    opacity: 0.4;
+}
+
+.badge-icon-3d {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 24px;
+    box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.badge-item.locked .badge-icon-3d {
+    background: var(--text-muted);
+    box-shadow: none;
+}
+
+.badge-name {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reports-flex {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.reports-text {
+    flex: 1.5;
+}
+
+.ai-recommendation-box {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid var(--emerald);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.ai-recommendation-box h4 {
+    color: var(--emerald);
+    margin-bottom: 8px;
+}
+
+.certificate-generator-box {
+    flex: 1;
+    background: rgba(212,175,55,0.05);
+    border: 1px dashed var(--gold);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   التحكم بالنوافذ المنبثقة (Modals & Mock Call UI)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 24px;
+    position: relative;
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.video-conference-mock {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.video-feed {
+    aspect-ratio: 4/3;
+    background: #05130a;
+    border-radius: 16px;
+    border: 2px solid var(--border-color);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.video-feed.teacher {
+    border-color: var(--gold);
+}
+
+.video-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--emerald) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.video-label {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.6);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+body.ltr-dir .video-label {
+    right: auto;
+    left: 10px;
+}
+
+.conference-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-conf-ctrl {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.btn-conf-ctrl.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.btn-conf-ctrl.active:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-conf-ctrl.leave {
+    width: auto;
+    padding: 0 24px;
+    border-radius: 24px;
+    background: var(--red);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-weight: 700;
+}
+
+.btn-conf-ctrl.leave:hover {
+    background: #dc2626;
+}
+
+.btn-conf-ctrl svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ==========================================================================
+   قالب شهادة التقديم التفاعلية (Interactive Certificate)
+   ========================================================================== */
+.cert-modal-box {
+    max-width: 800px;
+}
+
+.certificate-template {
+    background: #fbf9f5;
+    color: #0c2e1d;
+    padding: 24px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.cert-border-outer {
+    border: 10px double #b38f1d;
+    padding: 10px;
+    height: 100%;
+}
+
+.cert-border-inner {
+    border: 2px solid #b38f1d;
+    padding: 40px;
+    text-align: center;
+    background-image: radial-gradient(circle, rgba(179, 143, 29, 0.03) 0%, transparent 70%);
+}
+
+.cert-logo {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 800;
+    color: #b38f1d;
+    margin-bottom: 20px;
+}
+
+.cert-header h2 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: #b38f1d;
+    margin-bottom: 30px;
+}
+
+.cert-intro {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.cert-user-name {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: #0c2e1d;
+    margin: 20px 0;
+}
+
+.cert-accomplishment {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.cert-praise {
+    font-size: 14px;
+    color: #6b8477;
+    margin-bottom: 40px;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 40px;
+}
+
+.signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.signature-line {
+    width: 150px;
+    height: 1px;
+    background: #0c2e1d;
+    margin-top: 30px;
+}
+
+.cert-date {
+    font-size: 13px;
+}
+
+.cert-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   ذيل الصفحة وتصميم الجوال (Footer & Responsiveness)
+   ========================================================================== */
+.footer-area {
+    padding: 24px 32px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+    .quran-layout, .planner-layout, .quizzes-grid, .tajweed-layout, .halaqat-layout, .rewards-layout {
+        grid-template-columns: 1fr;
+    }
+    .grid-col-2, .grid-col-1 {
+        grid-column: span 3;
+    }
+    .dash-layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(100%);
+    }
+    body.ltr-dir .sidebar {
+        transform: translateX(-100%);
+    }
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .topbar {
+        padding: 0 16px;
+    }
+    .content-body {
+        padding: 16px;
+    }
+    .cert-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}

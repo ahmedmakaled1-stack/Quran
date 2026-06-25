@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تاج الوقار | منصة تحفيظ القرآن الكريم المتكاملة</title>
+    <meta name="description" content="منصة تاج الوقار التفاعلية لتحفيظ وتجويد القرآن الكريم، تحتوي على مصحف تفاعلي، خطط حفظ ذكية، منصة اختبارات، وأكاديمية التجويد.">
+    <!-- Google Fonts: Cairo, Amiri, Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- الغلاف الخلفي والتأثيرات الضوئية البصرية -->
+    <div class="glow-bg"></div>
+
+    <div class="app-container">
+        <!-- 1. شريط التنقل الجانبي (Sidebar Navigation) -->
+        <aside class="sidebar" id="mainSidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text" id="txtLogoTitle">تاج الوقار</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard" id="btnTabDashboard">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    </span>
+                    <span class="nav-label" data-key="tab_dashboard">الرئيسية</span>
+                </button>
+                <button class="nav-item" data-tab="quran" id="btnTabQuran">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </span>
+                    <span class="nav-label" data-key="tab_quran">المصحف التفاعلي</span>
+                </button>
+                <button class="nav-item" data-tab="planner" id="btnTabPlanner">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </span>
+                    <span class="nav-label" data-key="tab_planner">خطط الحفظ</span>
+                </button>
+                <button class="nav-item" data-tab="quizzes" id="btnTabQuizzes">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    </span>
+                    <span class="nav-label" data-key="tab_quizzes">الاختبارات</span>
+                </button>
+                <button class="nav-item" data-tab="tajweed" id="btnTabTajweed">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </span>
+                    <span class="nav-label" data-key="tab_tajweed">أكاديمية التجويد</span>
+                </button>
+                <button class="nav-item" data-tab="halaqat" id="btnTabHalaqat">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </span>
+                    <span class="nav-label" data-key="tab_halaqat">الحلقات المباشرة</span>
+                </button>
+                <button class="nav-item" data-tab="rewards" id="btnTabRewards">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                    </span>
+                    <span class="nav-label" data-key="tab_rewards">التحفيز والجوائز</span>
+                </button>
+            </nav>
+
+            <!-- معلومات المستخدم السريعة وسجل النقاط -->
+            <div class="user-quick-profile">
+                <div class="user-avatar-container">
+                    <div class="user-avatar">ط</div>
+                    <div class="user-status-dot"></div>
+                </div>
+                <div class="user-info">
+                    <h3 class="user-name" data-key="user_name">طالب العلم</h3>
+                    <span class="user-level" data-key="user_level">المستوى الثاني (قارئ مبادر)</span>
+                </div>
+                <div class="user-xp-bar">
+                    <div class="xp-fill" style="width: 65%;"></div>
+                </div>
+                <div class="xp-stats">
+                    <span>650 XP</span>
+                    <span>1000 XP</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي (Main Layout Container) -->
+        <main class="main-content">
+            <!-- 2. الشريط العلوي المشترك (Global Topbar) -->
+            <header class="topbar">
+                <button class="menu-toggle" id="btnMenuToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+
+                <div class="page-title-area">
+                    <h2 id="txtHeaderTitle" data-key="header_dashboard">لوحة التحكم والتقدم</h2>
+                </div>
+
+                <div class="controls-area">
+                    <!-- زر تبديل اللغة الاحترافي -->
+                    <button class="ctrl-btn lang-toggle" id="btnLangToggle" title="تغيير اللغة / Change Language">
+                        <span class="lang-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        </span>
+                        <span class="lang-text">EN</span>
+                    </button>
+
+                    <!-- زر تبديل المظهر الاحترافي -->
+                    <button class="ctrl-btn theme-toggle" id="btnThemeToggle" title="تبديل المظهر / Toggle Theme">
+                        <span class="theme-icon-sun">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        </span>
+                        <span class="theme-icon-moon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        </span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- حاوية الصفحات الديناميكية (Dynamic Pages Container) -->
+            <div class="content-body">
+
+                <!-- ==============================================
+                     القسم 1: لوحة التحكم (Dashboard Page)
+                     ============================================== -->
+                <section class="tab-page active" id="pageDashboard">
+                    <!-- القسم الفرعي 1.1: لوحة الإنجاز السريع -->
+                    <div class="sub-section-title">
+                        <h3 data-key="sub_dash_stats">لوحة الإنجاز السريع</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon gold">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label" data-key="lbl_streak">الالتزام اليومي</span>
+                                <span class="stat-value" id="valStreak">12 يوم</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon emerald">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label" data-key="lbl_memorized">السور المحفوظة</span>
+                                <span class="stat-value" id="valMemorized">5 سور</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label" data-key="lbl_current_target">الهدف الحالي</span>
+                                <span class="stat-value" id="valCurrentTarget" data-key="val_target">سورة الكهف</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-label" data-key="lbl_total_xp">إجمالي النقاط</span>
+                                <span class="stat-value" id="valTotalXP">2650 XP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-layout-grid">
+                        <!-- القسم الفرعي 1.2: الورد اليومي التفاعلي -->
+                        <div class="grid-col-2">
+                            <div class="card glass-card">
+                                <div class="card-header">
+                                    <h4 class="card-title" data-key="sub_dash_daily">الورد اليومي التفاعلي</h4>
+                                    <span class="badge gold" data-key="lbl_today">اليوم</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="daily-portion-widget">
+                                        <div class="portion-details">
+                                            <p class="portion-title" id="lblDailyPortionText" data-key="daily_portion_surah">سورة الملك - الآيات (1 - 10)</p>
+                                            <p class="portion-instruction" data-key="daily_portion_desc">يرجى قراءة الآيات وتكرار الاستماع وتأكيد الحفظ اليومي.</p>
+                                        </div>
+                                        <div class="daily-verses-preview amiri-font" id="dailyVersesContainer">
+                                            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ...
+                                        </div>
+                                        <div class="portion-actions">
+                                            <button class="btn btn-primary" id="btnCompleteDailyPortion">
+                                                <span class="icon">
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                </span>
+                                                <span data-key="btn_mark_done">تم إنجاز الورد اليومي (+50 XP)</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم الفرعي 1.3: أخبار وفعاليات المنصة -->
+                        <div class="grid-col-1">
+                            <div class="card glass-card">
+                                <div class="card-header">
+                                    <h4 class="card-title" data-key="sub_dash_news">أخبار وفعاليات المنصة</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="news-list" id="newsListContainer">
+                                        <!-- سيتم تعبئتها ديناميكياً بـ JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================================
+                     القسم 2: المصحف التفاعلي (Quran Page)
+                     ============================================== -->
+                <section class="tab-page" id="pageQuran">
+                    <!-- التحكم بالمصحف والقراء -->
+                    <div class="quran-toolbar glass-card">
+                        <div class="selector-group">
+                            <label for="selSurah" data-key="lbl_select_surah">اختر السورة:</label>
+                            <select id="selSurah" class="styled-select">
+                                <!-- سيتم ملء السور تلقائياً عبر API -->
+                            </select>
+                        </div>
+
+                        <!-- القسم الفرعي 2.2: مشغل التلاوات المتعددة -->
+                        <div class="selector-group">
+                            <label for="selReciter" data-key="lbl_select_reciter">اختر القارئ:</label>
+                            <select id="selReciter" class="styled-select">
+                                <option value="ar.alafasy">مشاري العفاسي</option>
+                                <option value="ar.minshawi">محمد صديق المنشاوي</option>
+                                <option value="ar.husary">محمود خليل الحصري</option>
+                            </select>
+                        </div>
+                        
+                        <div class="audio-controls">
+                            <button class="btn btn-icon-round" id="btnPlayQuran" title="تشغيل / إيقاف">
+                                <svg id="playIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                            </button>
+                            <div class="player-info">
+                                <span class="player-status" id="playerStatusText" data-key="lbl_player_idle">المشغل جاهز</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quran-layout">
+                        <!-- القسم الفرعي 2.1: قارئ المصحف بالرسم العثماني -->
+                        <div class="quran-reader-pane glass-card">
+                            <div class="reader-header">
+                                <h3 id="lblQuranReaderTitle" class="amiri-font">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</h3>
+                                <div class="font-controls">
+                                    <button class="btn-text-ctrl" id="btnFontDec">A-</button>
+                                    <button class="btn-text-ctrl" id="btnFontInc">A+</button>
+                                </div>
+                            </div>
+                            <div class="quran-text-container amiri-font" id="quranTextContainer">
+                                <!-- سيتم جلب وعرض الآيات هنا ديناميكياً -->
+                                <div class="loading-spinner">جاري تحميل آيات الذكر الحكيم...</div>
+                            </div>
+                        </div>
+
+                        <!-- القسم الفرعي 2.3: مكتبة التفسير وعلوم القرآن -->
+                        <div class="quran-tafseer-pane glass-card">
+                            <div class="tafseer-header">
+                                <h4 data-key="title_tafseer">التفسير والمفردات</h4>
+                            </div>
+                            <div class="tafseer-body" id="tafseerContent">
+                                <p class="placeholder-text" data-key="tafseer_instruction">اضغط على أي آية في المصحف ليظهر لك تفسيرها الميسر ومعاني كلماتها فوراً هنا.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================================
+                     القسم 3: خطط الحفظ (Planner Page)
+                     ============================================== -->
+                <section class="tab-page" id="pagePlanner">
+                    <div class="planner-layout">
+                        <!-- القسم الفرعي 3.1: حاسبة خطة الحفظ -->
+                        <div class="planner-calc glass-card">
+                            <h3 class="panel-title" data-key="title_plan_calc">حاسبة خطة الحفظ الذكية</h3>
+                            <p class="panel-desc" data-key="desc_plan_calc">قم بتحديد هدفك ومعدل طاقتك اليومية، وسيقوم الذكاء الاصطناعي ببناء خطة محكمة تناسبك.</p>
+                            
+                            <div class="form-group">
+                                <label for="numTargetSurah" data-key="lbl_target_surah_num">حدد السورة المستهدفة:</label>
+                                <select id="numTargetSurah" class="styled-select">
+                                    <option value="1">سورة البقرة</option>
+                                    <option value="30">جزء عم (كامل)</option>
+                                    <option value="29">جزء تبارك (كامل)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="numDailyPages" data-key="lbl_daily_pages">معدل الحفظ اليومي (بالصفحات):</label>
+                                <input type="number" id="numDailyPages" class="styled-input" value="1" min="1" max="20">
+                            </div>
+
+                            <button class="btn btn-primary" id="btnCalculatePlan" data-key="btn_generate_plan">إنشاء الخطة التفاعلية</button>
+
+                            <div class="calc-results" id="calcResultsBox" style="display: none;">
+                                <h4 data-key="title_results">نتائج التخطيط:</h4>
+                                <p><span data-key="lbl_duration">المدة المقدرة لإتمام الحفظ:</span> <strong id="resDays">--</strong> <span data-key="lbl_days">يوم</span></p>
+                                <p><span data-key="lbl_review_rate">المراجعة اليومية المقترحة:</span> <strong id="resReview">--</strong> <span data-key="lbl_pages">صفحات</span></p>
+                            </div>
+                        </div>
+
+                        <!-- القسم الفرعي 3.2: المفكرة اليومية للحفظ والمراجعة -->
+                        <div class="planner-schedule glass-card">
+                            <h3 class="panel-title" data-key="title_daily_schedule">المفكرة اليومية للحفظ والمراجعة</h3>
+                            <div class="schedule-table-container">
+                                <table class="schedule-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-key="tbl_day">اليوم</th>
+                                            <th data-key="tbl_memorize">مهمة الحفظ</th>
+                                            <th data-key="tbl_review">مهمة المراجعة</th>
+                                            <th data-key="tbl_status">الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="plannerScheduleBody">
+                                        <!-- سيتم تعبئتها ديناميكياً بـ JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- القسم الفرعي 3.3: سجل التقدم التاريخي -->
+                    <div class="progress-history-section glass-card">
+                        <h3 class="panel-title" data-key="title_progress_history">سجل التقدم التاريخي</h3>
+                        <p class="panel-desc" data-key="desc_progress_history">رصد بياني تقريبي لعدد الصفحات التي قمت بحفظها ومراجعتها بمرور الوقت.</p>
+                        <div class="history-chart-placeholder">
+                            <div class="chart-bars" id="progressChartBars">
+                                <!-- سيتم تعبئة خطوط الرسم البياني بـ JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================================
+                     القسم 4: منصة الاختبارات (Quizzes Page)
+                     ============================================== -->
+                <section class="tab-page" id="pageQuizzes">
+                    <div class="quizzes-grid">
+                        <!-- القسم الفرعي 4.1: اختبارات المستويات المتعددة -->
+                        <div class="quiz-box glass-card">
+                            <h3 class="panel-title" data-key="title_quiz_levels">الاختبارات والتسميع الذاتي</h3>
+                            <p class="panel-desc" data-key="desc_quiz_levels">اختبر مدى تمكنك من الآيات والسور مع أسئلة اختيار من متعدد فورية التقييم.</p>
+                            
+                            <div class="quiz-container" id="quizContainer">
+                                <div class="quiz-intro">
+                                    <button class="btn btn-primary" id="btnStartQuiz" data-key="btn_start_quiz">ابدأ اختبار جزء عم</button>
+                                </div>
+                                <div class="quiz-question-box" id="quizQuestionBox" style="display: none;">
+                                    <div class="quiz-header">
+                                        <span class="question-number" id="quizQNum">السؤال 1 من 3</span>
+                                        <span class="quiz-timer" id="quizTimer">30s</span>
+                                    </div>
+                                    <h4 class="question-text amiri-font" id="quizQText">أكمل الآية: "عَمَّ يَتَسَاءَلُونَ..."</h4>
+                                    <div class="quiz-options" id="quizOptions">
+                                        <!-- الخيارات ستظهر هنا ديناميكياً -->
+                                    </div>
+                                </div>
+                                <div class="quiz-result" id="quizResultBox" style="display: none;">
+                                    <h4 data-key="quiz_finished">تم إنهاء الاختبار بنجاح!</h4>
+                                    <p class="score-text"><span data-key="lbl_your_score">درجتك:</span> <strong id="quizScore">0</strong>/3</p>
+                                    <button class="btn btn-primary" id="btnRestartQuiz" data-key="btn_retry">إعادة الاختبار</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم الفرعي 4.2: التسميع والكتابة التفاعلية -->
+                        <div class="recitation-box glass-card">
+                            <h3 class="panel-title" data-key="title_writing_test">التسميع والكتابة التفاعلية</h3>
+                            <p class="panel-desc" data-key="desc_writing_test">اكتب الآية التالية للآية المعروضة، وسيقوم النظام فوراً بفحص كتابتك وتحديد أي نقص.</p>
+                            
+                            <div class="writing-test-container">
+                                <div class="given-verse-box">
+                                    <span class="label" data-key="lbl_given_verse">الآية السابقة:</span>
+                                    <p class="verse amiri-font" id="txtGivenVerse">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ (1)</p>
+                                </div>
+                                <div class="input-area">
+                                    <label for="txtUserVerseInput" data-key="lbl_type_next">اكتب الآية التالية هنا بالرسم الإملائي:</label>
+                                    <textarea id="txtUserVerseInput" class="styled-textarea" placeholder="مثال: فصلي لربك وانحر"></textarea>
+                                </div>
+                                <button class="btn btn-secondary" id="btnCheckWriting" data-key="btn_check_accuracy">تحقق من دقة الحفظ</button>
+                                
+                                <div class="writing-feedback" id="writingFeedbackBox" style="display: none;">
+                                    <h4 data-key="lbl_checking_result">نتيجة الفحص:</h4>
+                                    <div class="feedback-text amiri-font" id="writingFeedbackText">
+                                        <!-- سيظهر النص ملوناً هنا بالأحمر والأخضر -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- القسم الفرعي 4.3: تحديات الحفظ والمنافسات -->
+                    <div class="challenges-section glass-card">
+                        <h3 class="panel-title" data-key="title_challenges">تحديات الحفظ النشطة</h3>
+                        <div class="challenges-grid-layout" id="challengesGrid">
+                            <!-- سيتم تعبئتها بالبطاقات التفاعلية من JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================================
+                     القسم 5: أكاديمية التجويد (Tajweed Page)
+                     ============================================== -->
+                <section class="tab-page" id="pageTajweed">
+                    <div class="tajweed-layout">
+                        <!-- القسم الفرعي 5.2: أطلس مخارج الحروف التفاعلي -->
+                        <div class="tajweed-atlas glass-card">
+                            <h3 class="panel-title" data-key="title_exits_atlas">أطلس مخارج الحروف التفاعلي</h3>
+                            <p class="panel-desc" data-key="desc_exits_atlas">اضغط على المخرج الصوتي من اللوحة التوضيحية لتتعرف على حروفه وطريقة نطقها بشكل صحيح عملياً.</p>
+                            
+                            <div class="atlas-container">
+                                <!-- رسم توضيحي تفاعلي لمخارج الحروف بنظام SVG مخصص -->
+                                <div class="atlas-svg-box">
+                                    <svg viewBox="0 0 400 400" class="vocal-svg">
+                                        <!-- رأس بشري مبسط ومخارج الصوت -->
+                                        <path d="M 50,320 C 50,200 120,50 240,50 C 350,50 350,200 350,280 C 350,330 310,380 260,380 C 220,380 200,340 180,320 C 160,300 130,280 110,320 Z" fill="none" stroke="var(--border-color)" stroke-width="3" />
+                                        <!-- الجوف -->
+                                        <path id="exit_jawf" class="exit-path" d="M 180,270 Q 210,230 210,180" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" fill="none" data-exit="jawf"/>
+                                        <!-- الحلق -->
+                                        <path id="exit_halq" class="exit-path" d="M 195,310 Q 215,290 205,260" stroke="var(--emerald)" stroke-width="12" stroke-linecap="round" fill="none" data-exit="halq"/>
+                                        <!-- اللسان -->
+                                        <path id="exit_lisan" class="exit-path" d="M 230,195 Q 260,190 280,215" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" fill="none" data-exit="lisan"/>
+                                        <!-- الشفتان -->
+                                        <path id="exit_shafatan" class="exit-path" d="M 310,205 Q 315,225 305,240" stroke="var(--purple)" stroke-width="12" stroke-linecap="round" fill="none" data-exit="shafatan"/>
+                                        <!-- الخيشوم -->
+                                        <path id="exit_khayshoom" class="exit-path" d="M 270,140 Q 300,160 305,185" stroke="var(--pink)" stroke-width="12" stroke-linecap="round" fill="none" data-exit="khayshoom"/>
+                                        
+                                        <!-- نصوص توضيحية داخل الـ SVG للمخارج -->
+                                        <text x="140" y="270" fill="var(--text-color)" font-size="12" data-key="svg_jawf">الجوف</text>
+                                        <text x="140" y="310" fill="var(--text-color)" font-size="12" data-key="svg_halq">الحلق</text>
+                                        <text x="220" y="175" fill="var(--text-color)" font-size="12" data-key="svg_lisan">اللسان</text>
+                                        <text x="325" y="225" fill="var(--text-color)" font-size="12" data-key="svg_shafatan">الشفتان</text>
+                                        <text x="240" y="125" fill="var(--text-color)" font-size="12" data-key="svg_khayshoom">الخيشوم</text>
+                                    </svg>
+                                </div>
+                                
+                                <div class="atlas-details-box" id="exitDetailsBox">
+                                    <h4 id="lblExitName" data-key="atlas_select_prompt">اضغط على أحد المخارج الملونة لمعرفة التفاصيل</h4>
+                                    <p id="lblExitDesc"></p>
+                                    <div class="letters-pool" id="exitLetters">
+                                        <!-- الحروف ستظهر هنا -->
+                                    </div>
+                                    <div class="audio-example-box" id="exitAudioBox" style="display: none;">
+                                        <button class="btn btn-small" id="btnPlayExitAudio">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; margin-left: 5px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                                            <span data-key="btn_hear_pronounce">اسمع النطق النموذجي</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- القسم الفرعي 5.1: الدليل المصور لأحكام التجويد -->
+                        <div class="tajweed-rules glass-card">
+                            <h3 class="panel-title" data-key="title_tajweed_rules">الدليل المصور لأحكام التجويد</h3>
+                            <div class="rules-grid" id="tajweedRulesGrid">
+                                <!-- سيتم تعبئة البطاقات التفاعلية للقواعد من JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- القسم الفرعي 5.3: دروس التجويد الصوتية والعملية -->
+                    <div class="practical-lessons glass-card">
+                        <h3 class="panel-title" data-key="title_practical_lessons">دروس التجويد الصوتية والعملية</h3>
+                        <div class="lessons-list" id="tajweedLessonsList">
+                            <!-- سيتم تعبئتها بـ JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================================
+                     القسم 6: الحلقات المباشرة (Halaqat Page)
+                     ============================================== -->
+                <section class="tab-page" id="pageHalaqat">
+                    <div class="halaqat-layout">
+                        <!-- القسم الفرعي 6.1: جدول الحلقات الحية الجارية -->
+                        <div class="live-rooms glass-card">
+                            <h3 class="panel-title" data-key="title_live_halaqat">حلقات التسميع المباشرة الجارية</h3>
+                            <p class="panel-desc" data-key="desc_live_halaqat">انضم فوراً إلى أي من الحلقات الجماعية الجارية للتسميع التفاعلي مع معلم معتمد ومجموعة من زملائك.</p>
+                            <div class="rooms-grid" id="liveHalaqatGrid">
+                                <!-- سيتم بناؤها من JS -->
+                            </div>
+                        </div>
+
+                        <!-- القسم الفرعي 6.2: نظام حجز المقارئ الفردية -->
+                        <div class="booking-system glass-card">
+                            <h3 class="panel-title" data-key="title_one_to_one">حجز جلسة تسميع فردية (1:1)</h3>
+                            <p class="panel-desc" data-key="desc_one_to_one">اختر معلمك المفضل واحجز موعداً خاصاً لتصحيح تلاوتك بدقة وسرية تامة.</p>
+                            
+                            <div class="booking-form-box">
+                                <div class="form-group">
+                                    <label for="selTeacher" data-key="lbl_select_teacher">اختر الشيخ/المعلم:</label>
+                                    <select id="selTeacher" class="styled-select">
+                                        <option value="1">الشيخ أحمد عبد الصمد (إجازة برواية حفص)</option>
+                                        <option value="2">الشيخ عبد الرحمن الغامدي (إجازة القراءات العشر)</option>
+                                        <option value="3">الأستاذة فاطمة اليوسف (مخصصة للنساء والأطفال)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateBooking" data-key="lbl_select_date">اختر التاريخ:</label>
+                                    <input type="date" id="dateBooking" class="styled-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="selTimeSlot" data-key="lbl_select_time">اختر الفترة الزمنية المتاحة:</label>
+                                    <select id="selTimeSlot" class="styled-select">
+                                        <option value="1">04:00 م - 04:30 م</option>
+                                        <option value="2">06:00 م - 06:30 م</option>
+                                        <option value="3">09:00 م - 09:30 م</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" id="btnBookSession" data-key="btn_confirm_booking">تأكيد حجز الجلسة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- القسم الفرعي 6.3: بوابة المعلمين والمشرفين -->
+                    <div class="teachers-portal glass-card">
+                        <h3 class="panel-title" data-key="title_teacher_portal">بوابة المعلمين وإدارة الطلاب</h3>
+                        <p class="panel-desc" data-key="desc_teacher_portal">خاص بالمعلمين المسجلين لتقييم أداء الطلاب ومتابعة إنجازاتهم في حلقات التسميع.</p>
+                        
+                        <div class="portal-grid">
+                            <div class="portal-card">
+                                <h4 data-key="title_apply_teacher">تقديم طلب انضمام كمعلم</h4>
+                                <p data-key="desc_apply_teacher">هل أنت متقن للقرآن الكريم وحاصل على إجازة؟ تقدم للانضمام إلينا كمعلم متطوع أو بمقابل مادي.</p>
+                                <button class="btn btn-secondary btn-small" id="btnApplyTeacher" data-key="btn_apply_now">تقديم الطلب الآن</button>
+                            </div>
+                            <div class="portal-card">
+                                <h4 data-key="title_students_list">إدارة تقييمات الطلاب</h4>
+                                <p data-key="desc_students_list">تتبع حضور طلاب حلقتك وتدوين درجات الحفظ والملاحظات الخاصة بالتجويد لهم.</p>
+                                <button class="btn btn-secondary btn-small" id="btnManageStudents" data-key="btn_manage_now">لوحة الإشراف</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==============================================
+                     القسم 7: نظام التحفيز والجوائز (Rewards Page)
+                     ============================================== -->
+                <section class="tab-page" id="pageRewards">
+                    <div class="rewards-layout">
+                        <!-- القسم الفرعي 7.1: لوحة الصدارة والتنافس -->
+                        <div class="leaderboard-box glass-card">
+                            <h3 class="panel-title" data-key="title_leaderboard">لوحة الصدارة لهذا الأسبوع</h3>
+                            <p class="panel-desc" data-key="desc_leaderboard">تحدَّ زملائك في الحفظ والمواظبة للحصول على الصدارة الأسبوعية واللقب الشرفي.</p>
+                            
+                            <div class="leaderboard-list" id="leaderboardList">
+                                <!-- سيتم تعبئتها بالقوائم التفاعلية من JS -->
+                            </div>
+                        </div>
+
+                        <!-- القسم الفرعي 7.2: معرض الأوسمة والشهادات -->
+                        <div class="badges-box glass-card">
+                            <h3 class="panel-title" data-key="title_badges_gallery">معرض الأوسمة الرقمية</h3>
+                            <p class="panel-desc" data-key="desc_badges_gallery">إنجازاتك تترجم إلى أوسمة شرفية متميزة. احرص على فتحها جميعاً!</p>
+                            
+                            <div class="badges-grid" id="badgesGrid">
+                                <!-- سيتم تعبئة الأوسمة من JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- القسم الفرعي 7.3: تقارير الذكاء الاصطناعي للأداء وإصدار الشهادات -->
+                    <div class="ai-reports-section glass-card">
+                        <div class="reports-flex">
+                            <div class="reports-text">
+                                <h3 class="panel-title" data-key="title_ai_reports">تقارير الأداء الذكية وإصدار الشهادات</h3>
+                                <p class="panel-desc" data-key="desc_ai_reports">يقوم محرك الذكاء الاصطناعي الخاص بنا بتحليل سرعة حفظك ودقتك وأخطائك المتكررة في التسميع ليقدم لك نصائح مخصصة، بالإضافة إلى إمكانية إصدار وثيقة إنجاز رسمية.</p>
+                                <div class="ai-recommendation-box">
+                                    <h4 data-key="title_ai_rec">توصية الذكاء الاصطناعي الحالية:</h4>
+                                    <p id="txtAiRecommendation" data-key="ai_rec_text">رائع! التزامك اليومي ممتاز. نلاحظ أنك تواجه صعوبة طفيفة في أحكام المدود في سورة الملك. ننصحك بزيارة قسم أكاديمية التجويد والتركيز على درس "المد الطبيعي والفرعي" لتحسين جودة القراءة.</p>
+                                </div>
+                            </div>
+                            <div class="certificate-generator-box">
+                                <h4 data-key="title_cert_gen">مستند إتمام الحفظ الرقمي</h4>
+                                <p data-key="desc_cert_gen">بإمكانك الآن توليد شهادة فخرية معتمدة من المنصة بمجرد إتمام حفظ جزء من القرآن الكريم.</p>
+                                <button class="btn btn-primary" id="btnGenerateCertificate" data-key="btn_generate_cert">توليد وعرض الشهادة الفخرية</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ذيل الصفحة المشترك (Footer) -->
+            <footer class="footer-area">
+                <p>&copy; 2026 منصة تاج الوقار الإلكترونية. جميع الحقوق محفوظة.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- نافذة منبثقة تفاعلية للحلقات المباشرة (Mock Meeting Modal) -->
+    <div class="modal-overlay" id="meetingModal">
+        <div class="modal-box glass-card">
+            <div class="modal-header">
+                <h3 id="lblModalTitle">غرفة حلقة التسميع الحية</h3>
+                <button class="btn-close" id="btnCloseModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-conference-mock">
+                    <div class="video-grid">
+                        <div class="video-feed teacher">
+                            <div class="video-avatar">ش</div>
+                            <div class="video-label" id="lblTeacherLabel">الشيخ أحمد (المعلم)</div>
+                        </div>
+                        <div class="video-feed user">
+                            <div class="video-avatar">أنت</div>
+                            <div class="video-label" id="lblUserLabel">طالب العلم (أنت)</div>
+                        </div>
+                    </div>
+                    <div class="conference-controls">
+                        <button class="btn-conf-ctrl active" id="btnMuteMic" title="كتم الصوت">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 19v4M8 23h8"></path></svg>
+                        </button>
+                        <button class="btn-conf-ctrl active" id="btnToggleVideo" title="إيقاف الكاميرا">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                        </button>
+                        <button class="btn-conf-ctrl leave" id="btnLeaveMeeting" data-key="btn_leave_room">مغادرة الحلقة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة تفاعلية لعرض الشهادة الرقمية (Certificate Modal) -->
+    <div class="modal-overlay" id="certModal">
+        <div class="modal-box glass-card cert-modal-box">
+            <div class="modal-header">
+                <h3 data-key="title_cert_viewer">معاينة الشهادة الرقمية</h3>
+                <button class="btn-close" id="btnCloseCertModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="certificate-template" id="certificateTemplate">
+                    <div class="cert-border-outer">
+                        <div class="cert-border-inner">
+                            <div class="cert-header">
+                                <div class="cert-logo">تاج الوقار</div>
+                                <h2 data-key="cert_title">شَهَادَةُ إِتْمَامِ حِفْظٍ</h2>
+                            </div>
+                            <div class="cert-body">
+                                <p class="cert-intro" data-key="cert_intro">يَسُرُّ إِدَارَةَ مَنَصَّةِ تَاجِ الْوَقَارِ التَّعْلِيمِيَّةِ أَنْ تَشْهَدَ بِأَنَّ الطَّالِبَ/الْطَّالِبَةَ</p>
+                                <h1 class="cert-user-name" id="lblCertStudentName">طالب العلم بن عبد الله</h1>
+                                <p class="cert-accomplishment" id="lblCertAccomplishment" data-key="cert_accomplishment">قَدْ أَتَمَّ بِفَضْلِ اللَّهِ وَتَوْفِيقِهِ حِفْظَ وَإِتْقَانَ "جُزْءِ عَمَّ" مِنَ الْقُرْآنِ الْكَرِيمِ</p>
+                                <p class="cert-praise" data-key="cert_praise">تَقْديراً لِجُهْدِهِ الْمُبَارَكِ وَتَفَانِيهِ فِي حِفْظِ كِتَابِ اللَّهِ تَعَالَى، دَاعِينَ اللَّهَ لَهُ بِالتَّوْفِيقِ وَالسَّدَادِ.</p>
+                            </div>
+                            <div class="cert-footer">
+                                <div class="signature">
+                                    <span data-key="cert_signature_title">إدارة المقارئ والتعليم</span>
+                                    <div class="signature-line"></div>
+                                </div>
+                                <div class="cert-date">
+                                    <span data-key="cert_date_lbl">تاريخ الإصدار:</span>
+                                    <span id="lblCertDate">25 يونيو 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-actions">
+                    <button class="btn btn-secondary" onclick="window.print()" data-key="btn_print_cert">طباعة الشهادة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- كود الجافا سكريبت التفاعلي -->
+    <script src="script.js"></script>
+</body>
+</html>
